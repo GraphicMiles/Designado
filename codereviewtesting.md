@@ -1,3 +1,8 @@
+---
+name: code-review-testing
+description: Mandatory verification, static code review, defect hunting, regression prevention, full-project audit, and release-readiness standards. Load when reviewing code, running audits, verifying changes, or preparing a release. Skip during early ideation with no code or artifact to verify.
+---
+
 # CODE REVIEW AND TESTING
 ## Mandatory verification, defect hunting, regression prevention and release-quality standards
 
@@ -30,19 +35,30 @@ Use the levels that apply to the risk and scope. Do not run irrelevant or destru
 
 **Never claim a test, audit, browser check or security check was completed unless it was actually performed and its result was observed.**
 
-## 0.1 Required reading
+### 0.1 Required reading
 
 Read this entire file before reviewing or testing. If it cannot fit in one context window, read it sequentially until complete. Do not skim or infer its contents from the title.
 
-Apply the Clean Code Engineering and Software Architecture skills alongside this skill. For interfaces, also apply Visual Design Judgment and Product Critic & Benchmarking where relevant.
+Apply Clean Code Engineering (`Cleancode.md`) and Software Architecture (`softwarearchitecture.md`) alongside this skill. For interfaces, also apply Visual Design Judgment (`Product design taste.md`) and Product Critic and Benchmarking (`productcriticbenchmarking.md`) where relevant.
+
+### 0.2 Decision precedence
+
+Resolve conflicts using the canonical order in `README.md`:
+
+1. Higher-priority system, platform, safety and legal requirements.
+2. Explicit user instructions for this task (an override applies only to its stated scope).
+3. Verified product, operational, security and accessibility requirements.
+4. Existing project's intentional architecture, contracts and conventions, unless defective or insecure.
+5. This skill's verification standards (and other applicable skills in `README.md` for their respective domains).
+6. Language, framework and ecosystem conventions, only where none of the above supplies a decision.
 
 ---
 
-# 1. Establish the scope and baseline
+## 1. Establish the scope and baseline
 
 Before reviewing changes, understand what is being verified.
 
-## 1.1 Establish scope
+### 1.1 Establish scope
 
 Identify:
 
@@ -58,7 +74,7 @@ For an ordinary change, review every changed line and trace the relevant surroun
 
 For a full-project audit, build a complete inventory of first-party source, configuration, tests, migrations and deployment files in scope. Inspect all relevant first-party files. Exclude dependency directories, generated output, caches, binaries and vendor code unless the task specifically concerns them. State any exclusions.
 
-## 1.2 Establish baseline
+### 1.2 Establish baseline
 
 Before changing code, where practical:
 
@@ -75,7 +91,7 @@ Do not overwrite user changes or reset the repository to make checks pass.
 
 ---
 
-# 2. Review the requirement, not just the code
+## 2. Review the requirement, not just the code
 
 Translate the request into observable expected behavior.
 
@@ -94,11 +110,11 @@ Do not invent acceptance criteria that conflict with the user. Identify assumpti
 
 ---
 
-# 3. Static code review
+## 3. Static code review
 
 Inspect code for correctness, maintainability and risk before relying on runtime tests.
 
-## 3.1 Correctness and logic
+### 3.1 Correctness and logic
 
 Look for:
 
@@ -119,7 +135,7 @@ Look for:
 
 Trace the complete path from input to side effect and final output.
 
-## 3.2 Error handling
+### 3.2 Error handling
 
 Look for:
 
@@ -133,7 +149,7 @@ Look for:
 - Retrying permanent errors.
 - Duplicate side effects caused by retries.
 
-## 3.3 Concurrency and race conditions
+### 3.3 Concurrency and race conditions
 
 Actively investigate:
 
@@ -151,7 +167,7 @@ Actively investigate:
 
 Do not assume the UI prevents duplicate operations. Verify protection at the trusted backend or storage boundary.
 
-## 3.4 Security review
+### 3.4 Security review
 
 Review applicable risks, including:
 
@@ -172,7 +188,7 @@ Review applicable risks, including:
 
 Test permissions with users who should be denied, not only the owner or administrator who should succeed.
 
-## 3.5 Architecture and maintainability review
+### 3.5 Architecture and maintainability review
 
 Look for:
 
@@ -191,7 +207,7 @@ Look for:
 
 Do not demand refactoring simply because another pattern is fashionable. Recommend changes that reduce a demonstrated risk or maintenance cost.
 
-## 3.6 Performance review
+### 3.6 Performance review
 
 Look for:
 
@@ -211,11 +227,11 @@ Use measurements or query plans when possible. Label an unmeasured concern as a 
 
 ---
 
-# 4. Test strategy: choose the correct level
+## 4. Test strategy: choose the correct level
 
 Testing should be layered. No single test category is enough.
 
-## 4.1 Unit tests
+### 4.1 Unit tests
 
 Use unit tests for isolated business rules, calculations, validators, state transitions and pure functions.
 
@@ -230,7 +246,7 @@ Good unit tests:
 
 Do not create trivial tests for every getter, wrapper or line merely to inflate coverage.
 
-## 4.2 Integration tests
+### 4.2 Integration tests
 
 Use integration tests to verify interactions between real project components, such as:
 
@@ -244,7 +260,7 @@ Use integration tests to verify interactions between real project components, su
 
 Use realistic test infrastructure where appropriate. Do not mock the very boundary whose integration behavior the test is meant to verify.
 
-## 4.3 End-to-end tests
+### 4.3 End-to-end tests
 
 Use end-to-end tests for important user journeys and cross-system behavior.
 
@@ -265,13 +281,13 @@ Examples include:
 
 Use deterministic test data and isolated accounts. Clean up test data safely.
 
-## 4.4 Contract tests
+### 4.4 Contract tests
 
 Where systems or modules communicate through stable contracts, verify request and response shapes, error behavior and compatibility.
 
 Do not let internal refactoring silently break a public API or integration.
 
-## 4.5 Visual and responsive checks
+### 4.5 Visual and responsive checks
 
 For UI changes, inspect rendered output at representative desktop and mobile viewport sizes.
 
@@ -289,21 +305,21 @@ Check:
 
 For visual comparison, use screenshots or browser inspection when available. A source-code inspection is not a substitute for checking the rendered interface.
 
-Apply the Visual Design Judgment and Product Critic skills where required.
+Apply Visual Design Judgment (`Product design taste.md`) and Product Critic and Benchmarking (`productcriticbenchmarking.md`) where required.
 
-## 4.6 Accessibility checks
+### 4.6 Accessibility checks
 
 Test semantic structure, labels, keyboard navigation, focus visibility, contrast and relevant assistive-technology behavior. Use automated accessibility checks as a supplement, not as proof that the interface is fully accessible.
 
 ---
 
-# 5. Test case design
+## 5. Test case design
 
 Do not test only the expected happy path.
 
 For each important behavior, consider the relevant categories below.
 
-## 5.1 Input boundaries
+### 5.1 Input boundaries
 
 - Missing input.
 - Empty input.
@@ -317,7 +333,7 @@ For each important behavior, consider the relevant categories below.
 - Invalid date or time.
 - Unexpected Unicode or encoding.
 
-## 5.2 User and permission boundaries
+### 5.2 User and permission boundaries
 
 - Unauthenticated user.
 - Authenticated user with correct permission.
@@ -327,7 +343,7 @@ For each important behavior, consider the relevant categories below.
 - Expired or revoked access.
 - Forged client-supplied identity or role.
 
-## 5.3 State and lifecycle
+### 5.3 State and lifecycle
 
 - Initial state.
 - Loading state.
@@ -340,7 +356,7 @@ For each important behavior, consider the relevant categories below.
 - Deleted or archived state.
 - Invalid or unexpected transition.
 
-## 5.4 Network and external dependencies
+### 5.4 Network and external dependencies
 
 - Slow response.
 - Timeout.
@@ -352,7 +368,7 @@ For each important behavior, consider the relevant categories below.
 - Out-of-order callback.
 - Partial provider success.
 
-## 5.5 Concurrency
+### 5.5 Concurrency
 
 - Double submission.
 - Simultaneous edits.
@@ -361,7 +377,7 @@ For each important behavior, consider the relevant categories below.
 - Stale update.
 - Conflicting writes.
 
-## 5.6 Persistence and recovery
+### 5.6 Persistence and recovery
 
 - Refresh after a successful operation.
 - Reopen the application.
@@ -374,9 +390,9 @@ Select cases relevant to the feature. Do not add meaningless combinations merely
 
 ---
 
-# 6. Test quality rules
+## 6. Test quality rules
 
-Tests are code and must follow the Clean Code skill.
+Tests are code and must follow Clean Code Engineering (`Cleancode.md`).
 
 - Use descriptive test names that state behavior.
 - Keep each test focused on a meaningful outcome.
@@ -397,7 +413,7 @@ A retry that passes after a flaky failure does not erase the first failure. Inve
 
 ---
 
-# 7. Regression prevention
+## 7. Regression prevention
 
 Every bug fix should include a regression test at the lowest useful level, plus higher-level verification when the defect crosses boundaries.
 
@@ -420,11 +436,11 @@ Do not refactor unrelated code during a bug fix unless necessary to safely resol
 
 ---
 
-# 8. Full-project audit protocol
+## 8. Full-project audit protocol
 
 When asked to conduct a severe or comprehensive project audit, perform a systematic audit rather than a superficial scan.
 
-## 8.1 Inventory
+### 8.1 Inventory
 
 Create an inventory of first-party files and relevant configuration:
 
@@ -441,7 +457,7 @@ Create an inventory of first-party files and relevant configuration:
 
 Exclude generated artifacts, dependencies, caches and vendor code unless they are specifically in scope. State exclusions.
 
-## 8.2 Trace behavior
+### 8.2 Trace behavior
 
 For every critical flow, trace:
 
@@ -456,15 +472,15 @@ For every critical flow, trace:
 9. User-visible output or system side effect.
 10. Tests and operational visibility.
 
-## 8.3 Defect classification
+### 8.3 Defect classification
 
-Classify findings by severity:
+Classify findings by severity (aligned with `README.md` and `productcriticbenchmarking.md`):
 
-- **P0 Critical:** Active or readily exploitable issue causing severe data compromise, irreversible loss, broad outage or similarly catastrophic impact. Follow incident or containment procedures.
-- **P1 High:** Major security, data integrity, financial, authorization or core workflow defect. Must be fixed before release.
-- **P2 Medium:** Significant functionality, reliability, performance or maintainability problem with a limited or recoverable impact.
-- **P3 Low:** Minor defect, edge-case issue or localized improvement with a reasonable workaround.
-- **P4 Informational:** Non-blocking suggestion or observation, not a confirmed defect.
+- **P0 Critical:** Active or readily exploitable outage, severe data compromise/loss, privacy breach or catastrophic financial/system integrity issue. Stop release and follow incident or containment procedures.
+- **P1 High:** Major security, authorization, data integrity, broken core workflow, severe usability barrier or non-catastrophic financial defect. Must be fixed before release.
+- **P2 Medium:** Material visual, functional, reliability, performance or maintainability weakness with a limited or recoverable impact.
+- **P3 Low:** Minor defect, edge-case issue, inconsistency or localized improvement with a reasonable workaround.
+- **P4 Informational / Suggestion:** Non-blocking observation or optional improvement with no confirmed defect.
 
 Do not exaggerate severity. Explain impact, affected conditions and reproducibility.
 
@@ -481,7 +497,7 @@ For each confirmed defect, record:
 
 Separate confirmed defects from hypotheses and recommendations.
 
-## 8.4 Fixing during an audit
+### 8.4 Fixing during an audit
 
 When asked to fix findings, do not stop at reporting them.
 
@@ -489,7 +505,7 @@ Prioritize by severity and dependencies. Fix the root cause, add regression cove
 
 ---
 
-# 9. Required execution and evidence
+## 9. Required execution and evidence
 
 Run the project's relevant checks using the commands and services actually available.
 
@@ -523,7 +539,7 @@ If a tool, environment variable, browser, service or credential is unavailable, 
 
 ---
 
-# 10. Fix and re-verify loop
+## 10. Fix and re-verify loop
 
 When a defect is found:
 
@@ -547,7 +563,7 @@ If a fix does not improve the failing condition, reconsider the diagnosis and ap
 
 ---
 
-# 11. Release readiness gate
+## 11. Release readiness gate
 
 A change is ready only when all applicable conditions are satisfied:
 
@@ -572,9 +588,9 @@ A release gate cannot pass by silently skipping an applicable failed check.
 
 ---
 
-# 12. Review report format
+## 12. Review report format
 
-Keep the report useful and evidence-based.
+Keep the report useful and evidence-based. When combined with other skills (such as `Product design taste.md` §26 or `productcriticbenchmarking.md` §10), merge applicable sections into one unified report per `README.md`.
 
 For a code review, present findings first, ordered by severity. Include file and line references where available. Distinguish confirmed defects, potential risks and suggestions.
 
@@ -591,7 +607,7 @@ Do not produce a huge report full of generic advice when there are no correspond
 
 ---
 
-# 13. Final standard
+## 13. Final standard
 
 A test suite is evidence, not decoration. A review is an investigation, not a compliment. A build is one signal, not a guarantee. A defect is not fixed until its root cause is addressed and its regression path is verified.
 

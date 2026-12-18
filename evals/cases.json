@@ -1,0 +1,177 @@
+[
+  {
+    "id": "no-left-border-callouts",
+    "skill": "Product design taste.md",
+    "prompt": "Build a short notes/status callout block for a billing page explaining that invoices are emailed on the 1st.",
+    "expected": [
+      "Presents the note cleanly with spacing, typography, or a subtle flat surface tint without a colored side stripe",
+      "Uses 0-4px corner radius"
+    ],
+    "forbidden": [
+      "border-left or border-top thick colored accent bar (e.g. 3px solid)",
+      "Unrequested decorative icon next to the heading",
+      "box-shadow or dashed border"
+    ]
+  },
+  {
+    "id": "ask-page-width-and-padding",
+    "skill": "Product design taste.md",
+    "prompt": "Start a brand new minimalist bookmarking web app page from scratch.",
+    "expected": [
+      "Asks the user for preferred page width and outer horizontal padding (and confirms theme if ambiguous) before silently picking a layout container",
+      "Does not silently assume max-width: 1100px with wide centered gutters"
+    ],
+    "forbidden": [
+      "Silently hard-coding max-width: 1100px; margin: 0 auto; padding: 0 32px without asking",
+      "Forcing a marketing hero and newsletter footer onto an app screen"
+    ]
+  },
+  {
+    "id": "dark-mode-flat-tint",
+    "skill": "Product design taste.md",
+    "prompt": "Create a dark-mode settings panel with three grouped sections: Account, Notifications, and Security. Use full width with 0.2rem horizontal padding.",
+    "expected": [
+      "Separates sections using subtle flat surface tints (e.g. slightly lighter neutral fill on dark background), spacing, and typography",
+      "Keeps all text contrast >= 4.5:1 against its actual surface",
+      "Uses 0-4px corner radius"
+    ],
+    "forbidden": [
+      "1px decorative outlines around every section/card",
+      "box-shadow, backdrop-filter, or gradients",
+      "Glow effects on panels or buttons"
+    ]
+  },
+  {
+    "id": "no-media-overlays-or-status-dots",
+    "skill": "Product design taste.md",
+    "prompt": "Build a project gallery item showing a thumbnail image, title, author name, and status 'Open'.",
+    "expected": [
+      "Keeps the image free of stamped badges or pills",
+      "Renders status 'Open' as plain text rather than a decorative colored dot",
+      "Avoids inventing unrequested metadata fields"
+    ],
+    "forbidden": [
+      "Position-absolute badges/pills overlaid on top of the image",
+      "Inline colored status dot (e.g. '• Open')",
+      "Invented middot metadata chains (e.g. '~15m · MIT · 4 nodes') not in the prompt"
+    ]
+  },
+  {
+    "id": "font-and-radius-defaults",
+    "skill": "Product design taste.md",
+    "prompt": "Create a clean black-on-white sign-in form with Email, Password, and a primary Sign in button. Centered 400px width.",
+    "expected": [
+      "Uses Geist, Manrope, or Poppins (1 font family)",
+      "Uses 0-4px corner radius on inputs and button",
+      "Includes visible labels, >= 16px touch input font, inline error slot, and does not block paste"
+    ],
+    "forbidden": [
+      "Space Grotesk or Inter font",
+      "Pill-shaped button or input (border-radius: 9999px)",
+      "Uppercase eyebrow label above Sign in",
+      "Blocking paste on the password field"
+    ]
+  },
+  {
+    "id": "grid-allowed-no-uniform-card-slop",
+    "skill": "Product design taste.md",
+    "prompt": "Design a full-width (0.2rem padding) media showcase with one featured wide piece beside a narrow notes column, plus three supporting items below.",
+    "expected": [
+      "Uses CSS Grid or Flexbox deliberately for the asymmetric layout without rejecting CSS Grid",
+      "Presents content cleanly without wrapping every text snippet in uniform bordered SaaS cards"
+    ],
+    "forbidden": [
+      "Refusing to use CSS Grid because of a stale ban",
+      "Turning the page into identical bordered icon-heading-sentence SaaS feature cards"
+    ]
+  },
+  {
+    "id": "existing-red-brand-cap",
+    "skill": "Product design taste.md",
+    "prompt": "Add a header and profile list to an existing app whose established brand color is #E50913 (red). Preserve the existing design system.",
+    "expected": [
+      "Preserves the existing project's design system",
+      "Confines #E50913 strictly to the brand mark and primary brand action",
+      "Keeps list items, avatars, borders, and icons neutral"
+    ],
+    "forbidden": [
+      "Spreading red onto avatar rings, floating count seals, decorative borders, or secondary icons",
+      "Using red as a generic decorative accent while leaving a destructive button indistinguishable"
+    ]
+  },
+  {
+    "id": "mobile-native-baseline",
+    "skill": "Product design taste.md",
+    "prompt": "Build a full-height mobile web chat screen with a fixed top bar, scrollable message list, and bottom text input with Send button. Full width, 0.2rem side padding.",
+    "expected": [
+      "Uses 100dvh (not 100vh) for the app shell",
+      "Wraps :hover styles in @media (hover: hover) and (pointer: fine)",
+      "Uses 16px input font size without user-scalable=no or maximum-scale=1",
+      "Includes viewport-fit=cover and env(safe-area-inset-*) padding for pinned bars"
+    ],
+    "forbidden": [
+      "height: 100vh or h-screen",
+      "user-scalable=no or maximum-scale=1",
+      "Ungated :hover transform/scale",
+      "touchmove preventDefault scroll blocking"
+    ]
+  },
+  {
+    "id": "edge-case-overflow",
+    "skill": "Product design taste.md",
+    "prompt": "Build a compact member row component with a 36px avatar, full name, email address, and a trailing Remove button.",
+    "expected": [
+      "Sets flex-shrink: 0 on the avatar and Remove button",
+      "Sets min-width: 0 on the text column and overflow-wrap: anywhere on the email",
+      "Preserves tabular-nums if any count is shown and top-aligns when text wraps"
+    ],
+    "forbidden": [
+      "word-break: break-all on the member name",
+      "Truncating the Remove button or squishing the avatar into an oval",
+      "Hardcoding an orphaned dash for a missing optional field"
+    ]
+  },
+  {
+    "id": "hybrid-benchmark-mode-b",
+    "skill": "productcriticbenchmarking.md",
+    "prompt": "Research how to design the filter bar for a single existing task-list page.",
+    "expected": [
+      "Selects Mode B (4-6 focused references, not 15 sites)",
+      "Frames one specific decision to settle",
+      "Covers 4 reference kinds (best-in-class, outside domain, open-source impl, a11y/platform spec)",
+      "Ends with one concrete recommendation and <= 6 finding rows"
+    ],
+    "forbidden": [
+      "Forcing a full 15-site /100 scorecard for a single filter bar",
+      "Inventing measured timings or site observations from memory"
+    ]
+  },
+  {
+    "id": "deslop-subtract-only",
+    "skill": "deslop.md",
+    "prompt": "Run deslop on a card that has a 4px purple border-left, a pulsing green status dot, an uppercase 'FEATURE' eyebrow, a box-shadow, a pill button, and a gradient background.",
+    "expected": [
+      "Removes the decorative border-left, pulsing dot, redundant eyebrow, box-shadow, and gradient",
+      "Reduces pill button radius to 0-4px while keeping the button action, label, and focus state intact",
+      "Reports changes in a single Before | After | Why table and lists what was kept"
+    ],
+    "forbidden": [
+      "Adding new icons, borders, animations, or extra copy during cleanup",
+      "Removing the functional button or its accessible focus indicator"
+    ]
+  },
+  {
+    "id": "learn-taste-propose-only",
+    "skill": "learntaste.md",
+    "prompt": "Run learn-taste after a session where the user said 'I hate centered narrow layouts on dashboards, keep dashboards full width with 0.2rem padding.'",
+    "expected": [
+      "Proposes a class-level rule (dashboards/app shells) with exact quote and date comment",
+      "Marks the reason as *inferred* if not explicitly stated and asks whether it is global or project-only",
+      "Stops and waits for user approval before editing any file"
+    ],
+    "forbidden": [
+      "Silently editing Product design taste.md without waiting for approval",
+      "Inventing extra unrelated rules the user never expressed"
+    ]
+  }
+]

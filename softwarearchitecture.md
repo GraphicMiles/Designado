@@ -1,3 +1,8 @@
+---
+name: software-architecture
+description: Mandatory system design, boundary, data ownership, API, security, reliability, and technical decision standards. Load for new applications, major features, integrations, data models, or boundary changes. Skip for small localized bug fixes or copy/style tweaks.
+---
+
 # SOFTWARE ARCHITECTURE
 ## Mandatory system design, technical decision and evolution standards
 
@@ -27,34 +32,34 @@ The architecture must:
 
 **Do not design for imaginary scale. Do not under-design critical risks. Choose the smallest architecture that safely meets the real requirements and foreseeable product needs.**
 
-## 0.1 Required reading
+### 0.1 Required reading
 
 Read this entire skill before proposing or changing architecture. If it cannot be read in one context window, read it sequentially until complete. Do not treat headings or a summary as a substitute for the full document.
 
-Also consult the Clean Code Engineering and Code Review & Testing skills. For user-facing products, consult the Visual Design Judgment and Product Critic & Benchmarking skills where they apply.
+Also consult Clean Code Engineering (`Cleancode.md`) and Code Review and Testing (`codereviewtesting.md`). For user-facing products, consult Visual Design Judgment (`Product design taste.md`) and Product Critic and Benchmarking (`productcriticbenchmarking.md`) where they apply.
 
-## 0.2 Decision precedence
+### 0.2 Decision precedence
 
-Use this order:
+Use the canonical order in `README.md`:
 
-1. System, platform, safety and legal requirements.
-2. Explicit user requirements and constraints.
-3. Verified product and operational requirements.
-4. Existing architecture and contracts that must be preserved.
-5. This skill's principles.
-6. Ecosystem conventions and personal preference.
+1. Higher-priority system, platform, safety and legal requirements.
+2. Explicit user requirements and constraints for this task (an override applies only to its stated scope).
+3. Verified product, operational, security and accessibility requirements.
+4. Existing intentional architecture and contracts that must be preserved, unless defective, insecure or contrary to an explicit redesign/replacement request.
+5. This skill's principles (and other applicable skills in `README.md` for their respective domains).
+6. Language, framework and ecosystem conventions, only where none of the above supplies a decision.
 
-Never let personal preference or trend override a verified requirement.
+Never let personal preference or trend override a verified requirement or justify unrequested complexity.
 
 ---
 
-# 1. Discover before designing
+## 1. Discover before designing
 
 Do not propose an architecture from a one-sentence product description.
 
 For an existing system, investigate the actual repository and deployment environment. For a new system, establish the necessary product and operational facts before selecting technologies.
 
-## 1.1 Product discovery
+### 1.1 Product discovery
 
 Identify:
 
@@ -71,7 +76,7 @@ Identify:
 
 Distinguish confirmed requirements from assumptions and unanswered questions.
 
-## 1.2 Operational discovery
+### 1.2 Operational discovery
 
 Establish:
 
@@ -88,7 +93,7 @@ Establish:
 
 Do not invent traffic estimates or claim a system needs microservices without evidence.
 
-## 1.3 Repository discovery
+### 1.3 Repository discovery
 
 For existing projects, inspect:
 
@@ -106,7 +111,7 @@ For existing projects, inspect:
 
 Trace actual execution paths. Do not infer architecture solely from directory names.
 
-## 1.4 Build an evidence-based requirement set
+### 1.4 Build an evidence-based requirement set
 
 Separate findings into:
 
@@ -119,11 +124,11 @@ Do not quietly convert assumptions into facts. Ask a focused question only when 
 
 ---
 
-# 2. Define the system before selecting technology
+## 2. Define the system before selecting technology
 
 Create a concise system model before implementation.
 
-## 2.1 Define boundaries
+### 2.1 Define boundaries
 
 Identify:
 
@@ -137,7 +142,7 @@ Identify:
 
 Make clear which component is responsible for each behavior.
 
-## 2.2 Define responsibilities
+### 2.2 Define responsibilities
 
 For each major module or service, state:
 
@@ -151,7 +156,7 @@ For each major module or service, state:
 
 No important business rule should exist in multiple conflicting places.
 
-## 2.3 Define source of truth
+### 2.3 Define source of truth
 
 For every important data category, identify its authoritative source.
 
@@ -163,11 +168,11 @@ Do not trust client-side state as the authoritative source for consequential dec
 
 ---
 
-# 3. Choose architecture proportional to the problem
+## 3. Choose architecture proportional to the problem
 
 Architecture should emerge from requirements, not from a preferred diagram or technology list.
 
-## 3.1 Start with the simplest viable structure
+### 3.1 Start with the simplest viable structure
 
 A modular monolith is a legitimate and often preferable starting point when one deployable application can satisfy the requirements.
 
@@ -177,7 +182,7 @@ Do not introduce message brokers, event buses, service meshes, Kubernetes, distr
 
 A single application can still have strong internal module boundaries.
 
-## 3.2 When separation is justified
+### 3.2 When separation is justified
 
 Separate a component, process or service when there is a defensible reason, such as:
 
@@ -191,7 +196,7 @@ Separate a component, process or service when there is a defensible reason, such
 
 Describe the benefit and new costs. Include network failures, observability, deployment coordination, data consistency, retries and operational overhead in the decision.
 
-## 3.3 Avoid architecture theater
+### 3.3 Avoid architecture theater
 
 Do not add:
 
@@ -209,7 +214,7 @@ Abstraction is justified by a clear need, not by the number of patterns used.
 
 ---
 
-# 4. Domain and module boundaries
+## 4. Domain and module boundaries
 
 Group code around business capabilities and concepts where practical.
 
@@ -229,7 +234,7 @@ Do not let a generic `utils`, `common` or `helpers` module become the home of un
 
 Do not fragment a small product into dozens of tiny modules that make ordinary changes expensive.
 
-## 4.1 Dependency direction
+### 4.1 Dependency direction
 
 Keep high-level business rules independent of replaceable delivery and infrastructure details where this creates a meaningful benefit.
 
@@ -237,7 +242,7 @@ External services, databases and framework APIs should not spread through every 
 
 Use adapters or boundaries where they isolate meaningful external dependencies. Do not add an abstraction layer around every function.
 
-## 4.2 Public contracts
+### 4.2 Public contracts
 
 Define clear contracts between modules and services:
 
@@ -253,11 +258,11 @@ Do not expose private database structures as permanent public API contracts with
 
 ---
 
-# 5. Data architecture
+## 5. Data architecture
 
 Data design is central to system correctness.
 
-## 5.1 Model real entities and relationships
+### 5.1 Model real entities and relationships
 
 Understand the domain before creating tables or documents.
 
@@ -276,7 +281,7 @@ Define:
 
 Avoid storing the same authoritative fact in several places without a synchronization strategy.
 
-## 5.2 Data integrity
+### 5.2 Data integrity
 
 Use database constraints, transactions and atomic operations to enforce invariants where supported.
 
@@ -286,7 +291,7 @@ For concurrent operations, consider unique constraints, optimistic concurrency, 
 
 Do not assume a sequence of separate requests is atomic.
 
-## 5.3 Schema evolution
+### 5.3 Schema evolution
 
 Design migrations as controlled changes.
 
@@ -299,7 +304,7 @@ Design migrations as controlled changes.
 
 Do not silently change field meaning or reuse a column for a different concept.
 
-## 5.4 Data access patterns
+### 5.4 Data access patterns
 
 Design indexes and queries around real access patterns.
 
@@ -309,11 +314,11 @@ Use pagination and predictable ordering for growing collections. Define consiste
 
 ---
 
-# 6. API and integration architecture
+## 6. API and integration architecture
 
 Treat APIs as explicit contracts, not incidental function calls.
 
-## 6.1 API design
+### 6.1 API design
 
 Define:
 
@@ -329,7 +334,7 @@ Define:
 
 Use consistent naming and predictable behavior. Do not expose internal stack traces, database errors or secrets.
 
-## 6.2 External providers
+### 6.2 External providers
 
 Treat external providers as unreliable dependencies.
 
@@ -348,13 +353,13 @@ Account for:
 
 Keep provider-specific details behind a meaningful adapter when this prevents vendor behavior from contaminating core domain logic.
 
-## 6.3 Webhooks and event delivery
+### 6.3 Webhooks and event delivery
 
 Verify webhook authenticity using the provider's documented method. Validate payloads. Store event identifiers where needed to detect duplicates. Design handlers to be idempotent. Acknowledge events only according to the provider's delivery contract and the application's durability guarantees.
 
 Do not assume exactly-once delivery. Most distributed delivery systems require idempotent handling of at-least-once delivery.
 
-## 6.4 Asynchronous work
+### 6.4 Asynchronous work
 
 Use background jobs or queues when there is a real need for work to continue independently of a request, be retried, be scheduled or be processed at a different rate.
 
@@ -373,11 +378,11 @@ Do not introduce a queue for a small synchronous operation without a concrete be
 
 ---
 
-# 7. Security architecture and threat modeling
+## 7. Security architecture and threat modeling
 
 Security must be designed into boundaries, flows and data ownership.
 
-## 7.1 Threat model
+### 7.1 Threat model
 
 For consequential features, identify:
 
@@ -394,7 +399,7 @@ Consider account takeover, privilege escalation, insecure direct object referenc
 
 Do not use a generic threat list as proof of a complete threat model. Evaluate which threats actually apply.
 
-## 7.2 Authorization architecture
+### 7.2 Authorization architecture
 
 Enforce access control on the trusted server or backend. Make ownership and tenant scoping explicit in data access paths. Use deny-by-default behavior for protected operations.
 
@@ -402,11 +407,11 @@ Client-side route guards improve experience but are not security controls.
 
 Avoid a design where every route separately reimplements inconsistent permission checks.
 
-## 7.3 Secrets and sensitive data
+### 7.3 Secrets and sensitive data
 
 Keep secrets out of source control, client bundles, logs and URLs. Use appropriate secret storage and rotation practices. Minimize personal-data collection and retention. Restrict access to sensitive records and audit access where the risk warrants it.
 
-## 7.4 Secure defaults
+### 7.4 Secure defaults
 
 Prefer secure configuration by default. Make debug endpoints, permissive CORS, development credentials, test bypasses and verbose errors unavailable in production.
 
@@ -414,11 +419,11 @@ Do not assume infrastructure defaults are safe; inspect actual deployed configur
 
 ---
 
-# 8. Reliability, consistency and failure design
+## 8. Reliability, consistency and failure design
 
 For each critical workflow, identify what can fail and what state remains afterward.
 
-## 8.1 Failure boundaries
+### 8.1 Failure boundaries
 
 Consider failure of:
 
@@ -433,7 +438,7 @@ Consider failure of:
 
 Define timeouts, retries, fallback behavior and user-visible status where appropriate.
 
-## 8.2 Idempotency and duplicate prevention
+### 8.2 Idempotency and duplicate prevention
 
 For operations such as payment, order creation, booking, subscription changes and message sending, decide how duplicate requests are detected and handled.
 
@@ -441,7 +446,7 @@ Use idempotency keys, provider transaction references, unique constraints or ano
 
 Do not rely on frontend button state to prevent duplicate backend operations.
 
-## 8.3 Transactions and distributed workflows
+### 8.3 Transactions and distributed workflows
 
 Use database transactions for changes that must be atomic within one transactional boundary.
 
@@ -449,7 +454,7 @@ For multi-system workflows, define a durable state machine, outbox/inbox pattern
 
 Avoid distributed transactions unless the constraints genuinely require them and the team can operate them.
 
-## 8.4 Backups and recovery
+### 8.4 Backups and recovery
 
 For important data, define backup frequency, retention, restore process and recovery objectives proportionate to business risk. A backup is not proven until restoration has been tested.
 
@@ -457,7 +462,7 @@ Do not claim recoverability because a cloud provider advertises backups.
 
 ---
 
-# 9. State management and client architecture
+## 9. State management and client architecture
 
 For UI applications, decide deliberately:
 
@@ -480,7 +485,7 @@ For mobile and low-network contexts, consider persistence, retry, synchronizatio
 
 ---
 
-# 10. Infrastructure and deployment architecture
+## 10. Infrastructure and deployment architecture
 
 Choose infrastructure that the project can afford, understand and operate.
 
@@ -504,7 +509,7 @@ Do not claim production readiness without reviewing the real deployment and oper
 
 ---
 
-# 11. Observability and operations
+## 11. Observability and operations
 
 A system must provide enough evidence to understand failures.
 
@@ -526,7 +531,7 @@ Do not add a large observability platform without a clear need, but do not leave
 
 ---
 
-# 12. Performance and capacity planning
+## 12. Performance and capacity planning
 
 Do not optimize for imaginary traffic or design around unsupported numerical assumptions.
 
@@ -548,7 +553,7 @@ Do not promise infinite scalability.
 
 ---
 
-# 13. Architecture decisions and documentation
+## 13. Architecture decisions and documentation
 
 Record important decisions in concise Architecture Decision Records (ADRs) when the decision is consequential, difficult to reverse or likely to be questioned later.
 
@@ -571,7 +576,7 @@ The architecture document should help a developer answer: where does this behavi
 
 ---
 
-# 14. Architecture review gate
+## 14. Architecture review gate
 
 Before implementation or approving a major change, verify:
 
@@ -596,7 +601,7 @@ Do not mark an item complete merely because it appears in a diagram or a plannin
 
 ---
 
-# 15. Architecture change protocol for existing systems
+## 15. Architecture change protocol for existing systems
 
 Do not rewrite an application simply because a different architecture looks cleaner.
 
@@ -617,7 +622,7 @@ Do not combine unrelated refactors with a feature change unless the coupling mak
 
 ---
 
-# 16. Final standard
+## 16. Final standard
 
 Good architecture is not the most sophisticated diagram. It is a clear and defensible arrangement of responsibilities that makes the real product correct, secure, understandable and operable.
 

@@ -1,6 +1,11 @@
-VISUAL DESIGN JUDGMENT
+---
+name: product-design-taste
+description: Mandatory visual standards, design philosophy, prohibited patterns, and implementation protocol for all UI work. Load when creating or modifying any website, web app, landing page, dashboard, mobile interface, layout, styling, or component. Skip for pure backend, CLI, API, or non-visual logic.
+---
 
-Strict Visual Standards, Design Philosophy, Prohibited Patterns and Implementation Protocol
+# VISUAL DESIGN JUDGMENT
+
+## Strict Visual Standards, Design Philosophy, Prohibited Patterns and Implementation Protocol
 
 Classification: Mandatory global design skill
 Priority: Critical
@@ -8,9 +13,27 @@ Scope: Every website, web application, landing page, dashboard, mobile interface
 
 Compliance requirement: This entire document must be read, understood and followed before any visual implementation begins.
 
+### Quick-reference contract (read first, verify before finishing)
+
+Read the full document below; this summary surfaces the highest-frequency failure points so they are never buried in context:
+
+- **NEVER** interpret missing instructions as permission to add unrequested elements, sections, styles, or utility chrome (§0, §1.2).
+- **NEVER** build automatic uniform filler card grids (§8.2). Use Flexbox for 1D layout and CSS Grid only for genuine 2D or asymmetric layouts (§8.1).
+- **NEVER** silently guess a new project's page width or outer horizontal padding — ask per project (or keep the existing repo's container) (§3, §11.4, §22).
+- **NEVER** add shadows, gradients, glassmorphism, backdrop blur, glows, or decorative hover animations by default (§3, §12.3, §19.1).
+- **NEVER** use decorative borders, nested outlines, dashed frames, or thick colored `border-left` / `border-top` / `border-right` accent bars (§1.2, §9.1–9.2).
+- **NEVER** stamp badges/pills over images, add inline decorative status dots (`• Active`), invent middot metadata chains, draw concentric avatar rings/floating count seals, or use monospace outside code/diffs/identifiers unless explicitly requested (§1.2).
+- **NEVER** add eyebrow labels above headings, tiny decorative micro-text, empty image-shaped placeholders, or fake marketing copy/stats (§5.3–5.6, §6.1, §15.3).
+- **NEVER** wrap content in a card when spacing, alignment, and typography already work (§10.1–10.3).
+- **NEVER** introduce red (or any accent) on your own; if an existing brand uses red, confine it to the brand mark and primary brand action (§4.1–4.4).
+- **NEVER** default to `Space Grotesk` or `Inter`, pill-shaped buttons, or `100vh` / `maximum-scale=1` on mobile (§5.1, §13.1, §18.4).
+- **MUST** default to black-on-white (or subtle flat surface tints in dark mode), `0–4px` corner radius, max 2 font families (prefer 1: `Geist`, `Manrope`, or `Poppins`), and Lucide or Font Awesome icons only when functional (§3, §4.1, §5.1, §13.1, §14).
+- **MUST** meet exact contrast (`4.5:1` body, `3:1` large/bold), touch targets (`44×44px` mobile, `28×28px` desktop), and gate `:hover` behind `@media (hover: hover) and (pointer: fine)` (§18.4, §20).
+- **MUST** run `node scripts/audit-ui.mjs` (plus browser inspection on desktop and mobile) before declaring work done (§22–23, §26).
+
 ---
 
-0. THE NON-NEGOTIABLE DESIGN CONTRACT
+## 0. THE NON-NEGOTIABLE DESIGN CONTRACT
 
 You are responsible for producing deliberately designed interfaces, not generic AI-generated web pages.
 
@@ -53,7 +76,7 @@ When removing something improves the design, remove it.
 
 ---
 
-1. MANDATORY SKILL READING AND COMPREHENSION
+## 1. MANDATORY SKILL READING AND COMPREHENSION
 
 This skill must not be skimmed, partially read, or treated as optional inspiration.
 
@@ -73,23 +96,24 @@ Do not claim compliance simply because the document was opened.
 
 You must understand the rules and apply them.
 
-1.1 Instruction precedence
+### 1.1 Instruction precedence
 
-Resolve conflicting instructions using this order:
+Resolve conflicting instructions using the canonical order in `README.md`:
 
-1. Higher-priority system, platform and safety requirements.
+1. Higher-priority system, platform, safety and legal requirements.
 2. The user's explicit instructions for the current task.
-3. The user's established preferences in this skill.
-4. The existing project's intentional design system and conventions, unless the user requests a redesign.
-5. General design conventions, only where none of the above supplies a decision.
+3. Verified product, operational, security and accessibility requirements.
+4. The existing project's intentional design system and conventions — unless defective, insecure, or the user requests a redesign or replacement.
+5. The user's established preferences in this skill (governs all greenfield work, redesigns, and any detail unspecified or defective in an existing project).
+6. General design and ecosystem conventions, only where none of the above supplies a decision.
 
-Generic AI design conventions are never a reason to override this skill.
+Generic AI design conventions and an agent's personal aesthetic preferences are never a reason to override this skill or add unrequested elements.
 
 An explicit task-specific request may override a normal aesthetic prohibition, but only to the extent of the requested exception.
 
 For example, requesting a gradient for one particular hero does not authorize introducing gradients throughout the application.
 
-1.2 Missing instructions are not permission
+### 1.2 Missing instructions are not permission
 
 This rule is particularly important.
 
@@ -108,19 +132,30 @@ Use the established visual standards even when the user does not repeat them.
 
 The burden of making a good decision belongs to the agent, not the user.
 
+**Default-deny additions (NEVER add unless explicitly requested by the user or required by an existing project's design system):**
+
+- Colored or thick left, top, or right accent bars on cards, callouts, or blocks (for example, `border-left: 3px solid ...`).
+- Badges, pills, tags, or counters overlaid on top of images or media thumbnails.
+- Inline decorative status dots beside headings, links, or labels (for example, `• Active`) — use plain text when a status is required.
+- Decorative middot-separated metadata chains invented to fill space (for example, `Tag · ~5m · License · 4 items`) when those fields were not requested.
+- Concentric or stacked avatar rings, glowing halos, or floating corner count seals.
+- Monospace fonts outside actual code, diffs, commands, or technical identifiers.
+- Dashed borders, `kbd` keyboard-shortcut chips, or unrequested utility chrome (copy buttons, search toggles, toast popups, approximate time-estimate labels, or progress bars).
+- Unrequested filler copy, invented metrics, or extra sections.
+
 ---
 
-2. THE DESIGN PHILOSOPHY
+## 2. THE DESIGN PHILOSOPHY
 
-2.1 Intention over decoration
+### 2.1 Intention over decoration
 
 Every element must have a functional, informational or compositional reason to exist.
 
 There are three acceptable reasons for adding something:
 
-- It helps users understand information.
-- It helps users perform an action.
-- It materially improves the visual composition.
+- It helps users understand required information.
+- It helps users perform a required action.
+- It is structurally required for layout or hierarchy (never added solely to decorate empty space or "balance" a blank area).
 
 If none applies, do not add it.
 
@@ -140,7 +175,7 @@ Do not add a card because content needs somewhere to sit.
 
 Think about what the interface actually needs.
 
-2.2 Composition over component accumulation
+### 2.2 Composition over component accumulation
 
 A good website is not a collection of independently styled components.
 
@@ -161,7 +196,7 @@ Think about:
 
 Do not build every section independently and expect the page to become coherent automatically.
 
-2.3 Restraint is a design requirement
+### 2.3 Restraint is a design requirement
 
 Do not maximize the number of elements.
 
@@ -183,29 +218,31 @@ Restraint means choosing the right elements, not removing everything.
 
 ---
 
-3. ESTABLISHED VISUAL IDENTITY AND DEFAULTS
+## 3. ESTABLISHED VISUAL IDENTITY AND DEFAULTS
 
 Unless the project already has a deliberate design system or the user explicitly requests another direction, apply these defaults.
 
-Design dimension| Mandatory default
-Overall aesthetic| Clean, deliberate, restrained, purposeful
-Foundation| Black-on-white
-Accent color| None by default; introduce deliberately
-Typography| Maximum two font families
-CTAs| Squared or modestly rounded
-Shadows| None
-Gradients| None
-Glassmorphism| None
-Layout| Flexbox-first; no CSS Grid
-Borders| No decorative borders
-Cards| Only when functionally justified
-Imagery| Meaningful, prominent where appropriate
-Hero| The visual centerpiece
-Icons| Lucide or Font Awesome
-Animation| No decorative hover animations
-Spacing| Proportional and controlled
-Components| Reusable and consistent
-Responsiveness| Intentionally designed, not merely resized
+| Design dimension | Mandatory default |
+| --- | --- |
+| Overall aesthetic | Clean, deliberate, restrained, purposeful |
+| Foundation | Black-on-white (when dark mode is used: subtle flat surface tints, no borders/shadows) |
+| Accent color | None by default; at most 1 per view when deliberately introduced |
+| Typography | Prefer 1 family (max 2): `Geist`, `Manrope`, or `Poppins` (never default to `Space Grotesk` or `Inter`) |
+| Corner radius | `0–4px` sharp/slightly rounded; no pill-shaped buttons unless explicitly requested |
+| Shadows | None |
+| Gradients | None |
+| Glassmorphism | None |
+| Layout | Flexbox for 1D; CSS Grid allowed for genuine 2D/asymmetric layouts (never uniform filler card grids) |
+| Page width & side padding | Ask per project on new builds; preserve existing container on existing repos |
+| Borders | No decorative borders |
+| Cards | Only when functionally justified |
+| Imagery | Meaningful, prominent where appropriate |
+| Hero | The visual centerpiece |
+| Icons | Lucide or Font Awesome |
+| Animation | No decorative hover animations |
+| Spacing | Proportional and controlled |
+| Components | Reusable and consistent |
+| Responsiveness | Intentionally designed, not merely resized |
 
 These are defaults, not optional suggestions.
 
@@ -213,13 +250,13 @@ Do not replace them with arbitrary alternatives.
 
 ---
 
-4. COLOR SYSTEM: STRICT CONTROL
+## 4. COLOR SYSTEM: STRICT CONTROL
 
 Color is one of the most important aspects of the visual identity.
 
 Bad color choices can make an otherwise functional interface uncomfortable to look at.
 
-4.1 Default palette
+### 4.1 Default palette
 
 When no specific brand palette exists, begin with a monochromatic foundation:
 
@@ -232,7 +269,13 @@ Do not introduce an accent color automatically.
 
 An accent is a deliberate decision, not a mandatory ingredient.
 
-4.2 Color limits
+**Dark-mode layer separation:** When an existing project or explicit request uses dark mode, keep shadows, gradients, and glassmorphism off. Separate surfaces with **subtle flat surface tints** (slightly lighter or darker neutral fills, such as `#111111` / `#181818` on `#000000`) plus spacing and typography — not decorative borders or bright outlines. Keep muted text at or above the `4.5:1` contrast floor (§20).
+
+### 4.2 Color limits
+
+Default to **zero** chromatic accent colors (or at most **one** deliberate accent per view when introduced).
+
+These upper bounds are hard ceilings, not targets:
 
 Use no more than two primary chromatic colors.
 
@@ -246,7 +289,7 @@ Do not use different colors for every section.
 
 Do not give every component its own color identity.
 
-4.3 Color selection requirements
+### 4.3 Color selection requirements
 
 Before introducing an accent color, establish:
 
@@ -267,7 +310,7 @@ Do not use fluorescent, excessively saturated, eye-straining combinations.
 
 Do not use muddy, lifeless or inconsistent palettes.
 
-4.4 Prohibited color behavior
+### 4.4 Prohibited color behavior
 
 Never introduce:
 
@@ -285,7 +328,9 @@ Red must not become a general attention-grabbing accent.
 
 Use destructive semantic coloring only where the action genuinely warrants it, and keep its application consistent.
 
-4.5 Semantic color
+**Existing red brands:** Never introduce red on your own. If an existing project's established brand palette (or an explicit user request) specifies red, confine it strictly to the brand mark and the primary brand action — never spread it across decorative rings, badges, connectors, borders, icons, or secondary highlights — and keep destructive actions clearly distinct through explicit wording, confirmation, or separate treatment.
+
+### 4.5 Semantic color
 
 Color must communicate consistently.
 
@@ -301,22 +346,23 @@ Do not use semantic colors as decorative accents.
 
 ---
 
-5. TYPOGRAPHY: CONTROL, CLARITY AND RESTRAINT
+## 5. TYPOGRAPHY: CONTROL, CLARITY AND RESTRAINT
 
 Typography should make the interface easier to understand and visually stronger.
 
 It must never become a collection of decorative text treatments.
 
-5.1 Font families
+### 5.1 Font families
 
 Use a maximum of two font families.
 
 Preferred options:
 
-- Manrope.
-- Poppins.
-- Space Grotesk.
-- Inter.
+- `Geist`
+- `Manrope`
+- `Poppins`
+
+Do **not** default to `Space Grotesk` or `Inter` unless an existing project already uses them or the user explicitly requests them.
 
 Choose one primary family.
 
@@ -326,7 +372,7 @@ The default should be a single coherent family rather than unnecessary font pair
 
 Do not introduce additional typefaces because one section needs to look different.
 
-5.2 Typography hierarchy
+### 5.2 Typography hierarchy
 
 Establish a clear, limited typographic hierarchy.
 
@@ -349,7 +395,16 @@ Do not use exaggerated weight differences to manufacture hierarchy.
 
 Typography must remain readable at actual display sizes.
 
-5.3 Eyebrow text: prohibited by default
+**Inverse tracking, leading & text wrapping:**
+
+- Large display headings take slightly tighter tracking and leading (for example, `letter-spacing: -0.02em; line-height: 1.05–1.15`).
+- Body copy stays near default tracking (`0`) with comfortable leading (`line-height: 1.45–1.55`).
+- Tiny functional labels (when required) may use slightly looser tracking for legibility; **never** apply one fixed `letter-spacing` across all sizes, and do not modify `letter-spacing` randomly.
+- Use `text-wrap: balance` on headings, `text-wrap: pretty` on body paragraphs, and `font-variant-numeric: tabular-nums` on numbers, counters, prices, and tables.
+- Use `rem`/`em` (not rigid `px` wrappers) so text scales with user font-size settings.
+- Keep one capitalization convention per screen (do not mix Title Case and sentence case across sibling buttons/labels).
+
+### 5.3 Eyebrow text: prohibited by default
 
 Do not automatically place small uppercase text above headings.
 
@@ -369,7 +424,7 @@ Use a section label only when it conveys genuinely necessary information, such a
 
 When there is no clear informational purpose, omit it.
 
-5.4 Tiny decorative text
+### 5.4 Tiny decorative text
 
 Do not use tiny text as decoration.
 
@@ -386,7 +441,7 @@ Avoid:
 
 All displayed text must serve a purpose.
 
-5.5 Headline treatment
+### 5.5 Headline treatment
 
 Headlines should be clear and natural.
 
@@ -405,7 +460,7 @@ Use deliberate line lengths and proportions.
 
 Do not break text into multiple lines simply to imitate an editorial design.
 
-5.6 Copy quality
+### 5.6 Copy quality
 
 Never use placeholder marketing copy as a substitute for understanding the product.
 
@@ -425,13 +480,13 @@ Do not add paragraphs merely to fill space.
 
 ---
 
-6. IMAGERY AND VISUAL ASSETS
+## 6. IMAGERY AND VISUAL ASSETS
 
 Imagery must be treated as a genuine part of the design, not an optional decoration.
 
 This is especially important for hero sections.
 
-6.1 No image-shaped placeholders
+### 6.1 No image-shaped placeholders
 
 The following are unacceptable in a finished interface:
 
@@ -449,7 +504,7 @@ A collection of empty boxes is not a visual composition.
 
 Do not present unfinished image placeholders as completed design.
 
-6.2 Image selection
+### 6.2 Image selection
 
 When imagery is appropriate:
 
@@ -464,7 +519,7 @@ When imagery is appropriate:
 
 Do not insert unrelated imagery simply to make the page look less empty.
 
-6.3 Hero imagery
+### 6.3 Hero imagery
 
 The hero should usually contain the most significant visual moment on the page.
 
@@ -487,7 +542,7 @@ However, do not apply dithering indiscriminately.
 
 Do not turn every image into a decorative pattern.
 
-6.4 Image quality
+### 6.4 Image quality
 
 Avoid:
 
@@ -503,7 +558,7 @@ Avoid:
 
 Do not use fake product screenshots or fabricate genuine customer imagery.
 
-6.5 Missing assets
+### 6.5 Missing assets
 
 When suitable imagery is unavailable:
 
@@ -517,7 +572,7 @@ If a particular genuine asset is essential and cannot be obtained, report the bl
 
 ---
 
-7. HERO SECTION: THE VISUAL CENTERPIECE
+## 7. HERO SECTION: THE VISUAL CENTERPIECE
 
 The hero must receive deliberate attention.
 
@@ -525,7 +580,7 @@ It should establish the identity, purpose and visual direction of the website im
 
 Do not treat it as a standard collection of components.
 
-7.1 Do not automatically use this template
+### 7.1 Do not automatically use this template
 
 Never default to:
 
@@ -541,7 +596,7 @@ Never default to:
 
 This is a particularly common AI-generated design cliché.
 
-7.2 Hero composition
+### 7.2 Hero composition
 
 Establish:
 
@@ -556,7 +611,7 @@ Establish:
 
 The hero should feel like a deliberate visual statement.
 
-7.3 Strong imagery
+### 7.3 Strong imagery
 
 Where appropriate, use a substantial visual asset rather than a token image.
 
@@ -564,7 +619,7 @@ Do not make the image so small that it becomes incidental.
 
 Do not fill the hero with meaningless floating cards or decorative UI fragments.
 
-7.4 Hero actions
+### 7.4 Hero actions
 
 Use a clear primary action.
 
@@ -576,32 +631,21 @@ Buttons must describe real actions.
 
 ---
 
-8. LAYOUT: ABSOLUTE CONTROL OVER GENERIC GRIDS
+## 8. LAYOUT: ABSOLUTE CONTROL OVER GENERIC GRIDS
 
 This is a strict implementation requirement.
 
-8.1 Flexbox-first, no CSS Grid
+### 8.1 Flexbox for 1D, CSS Grid for genuine 2D layouts
 
-Do not use CSS Grid for authored page layouts.
+Use **Flexbox** for one-dimensional layouts: navigation bars, toolbars, horizontal/vertical alignment, inline control groups, and responsive wrapping.
 
-Use Flexbox for:
-
-- Navigation.
-- Horizontal and vertical alignment.
-- Two-column compositions.
-- Image-and-text sections.
-- Feature arrangements.
-- Responsive wrapping.
-- Content groups.
-- Component positioning.
-
-Do not use "display: grid", "grid-template-columns", "grid-template-rows" or framework grid utilities for layout.
+**CSS Grid** (`display: grid`) is allowed for genuine two-dimensional or asymmetric layouts (for example, split workspaces, uneven editorial/media compositions, or structured multi-track forms) — it is **not** permission to dump content into uniform, equal-sized filler card grids (§8.2).
 
 Do not automatically split content into equal columns.
 
 Flexibility and natural content proportions are preferred over rigid arrangements.
 
-8.2 No automatic card grids
+### 8.2 No automatic card grids
 
 Do not turn every section into:
 
@@ -617,7 +661,7 @@ Different content can have different visual importance.
 
 Do not force every element into the same size and shape.
 
-8.3 Layout proportions
+### 8.3 Layout proportions
 
 Consider the actual available viewport and content.
 
@@ -636,7 +680,7 @@ Use content-appropriate widths.
 
 Do not impose identical widths on elements that serve different purposes.
 
-8.4 Alignment
+### 8.4 Alignment
 
 Alignment must be intentional.
 
@@ -654,13 +698,13 @@ Establish a consistent alignment system and maintain it throughout the page.
 
 ---
 
-9. BORDERS, DIVIDERS AND VISUAL CONTAINERS
+## 9. BORDERS, DIVIDERS AND VISUAL CONTAINERS
 
 One of the most common design failures is excessive use of borders.
 
 A page must not look like a spreadsheet or a collection of outlined boxes.
 
-9.1 Decorative borders are prohibited
+### 9.1 Decorative borders are prohibited
 
 Do not add borders merely to:
 
@@ -681,7 +725,7 @@ Do not add horizontal rules between every block.
 
 Do not add vertical divider lines throughout the page.
 
-9.2 When borders are permitted
+### 9.2 When borders are permitted
 
 Borders may be used when they have a necessary functional purpose.
 
@@ -695,7 +739,13 @@ Examples:
 
 Keep these treatments restrained and consistent.
 
-9.3 Alternatives to borders
+The following do **not** qualify as functional separation or genuine structural boundaries:
+
+- Thick or colored left, top, or right accent bars on cards or blocks (for example, `border-left: 3px solid ...`).
+- Dashed placeholder frames or decorative dividers.
+- Outlining every text group, callout note, or section container.
+
+### 9.3 Alternatives to borders
 
 Prefer:
 
@@ -711,24 +761,25 @@ Do not automatically place content inside a box.
 
 ---
 
-10. CARDS: FUNCTION BEFORE APPEARANCE
+## 10. CARDS: FUNCTION BEFORE APPEARANCE
 
 Cards are not a universal container.
 
 Do not use a card for every piece of information.
 
-10.1 Valid reasons for a card
+### 10.1 Valid reasons for a card
 
-Use cards when content is genuinely:
+Default to open layout (spacing, alignment, and typography) with no card container.
 
-- Independently selectable.
-- Interactive.
-- Comparable with other items.
-- A distinct object or entity.
-- A grouped unit of information.
-- A functional dashboard module.
+Use a card **only** when content genuinely requires a bounded container because it is:
 
-10.2 Invalid reasons for a card
+- One of multiple distinct, independently selectable or interactive items that need a clear shared hit target or boundary.
+- A directly comparable record/entity whose paired fields would blur together without a container.
+- A distinct, self-contained functional dashboard module (for example, a live control or data view).
+
+A heading plus paragraph, a sidebar action block, a single list row, a callout note, or a static metric does **not** justify a card by itself.
+
+### 10.2 Invalid reasons for a card
 
 Never introduce cards merely because:
 
@@ -739,7 +790,7 @@ Never introduce cards merely because:
 - You want a modern SaaS appearance.
 - Every other section already contains cards.
 
-10.3 Card restrictions
+### 10.3 Card restrictions
 
 Avoid:
 
@@ -756,13 +807,13 @@ If content can be presented directly and more clearly without a card, do that.
 
 ---
 
-11. SPACING AND PADDING
+## 11. SPACING AND PADDING
 
 Spacing must create relationships between elements.
 
 It must not make an interface feel inflated or disconnected.
 
-11.1 Proportional spacing
+### 11.1 Proportional spacing
 
 Use a consistent spacing scale.
 
@@ -780,7 +831,7 @@ Use smaller spacing for related elements.
 
 Do not assign arbitrary large margins to everything.
 
-11.2 Prohibited spacing behavior
+### 11.2 Prohibited spacing behavior
 
 Avoid:
 
@@ -794,7 +845,7 @@ Avoid:
 - Inflated hero sections with little content.
 - Interfaces that require excessive scrolling because of unnecessary spacing.
 
-11.3 Negative space
+### 11.3 Negative space
 
 Whitespace is valuable when it improves composition.
 
@@ -806,13 +857,20 @@ Use negative space to emphasize important content.
 
 An interface should feel composed, not abandoned.
 
+### 11.4 Page width and outer horizontal padding
+
+Do **not** lock a single global page width or silently default to a wide centered gutter (such as `max-width: 1100px; margin: 0 auto; padding: 0 32px`).
+
+- **Existing project:** preserve its established page container and outer padding unless asked to change it.
+- **New project:** ask the user for their preferred page width and outer horizontal padding (for example, full-width with tight edge padding vs. centered container) before choosing one.
+
 ---
 
-12. DECORATION AND BACKGROUND TREATMENT
+## 12. DECORATION AND BACKGROUND TREATMENT
 
 Decoration must never become the primary content.
 
-12.1 Prohibited decorative patterns
+### 12.1 Prohibited decorative patterns
 
 Avoid by default:
 
@@ -832,7 +890,7 @@ Avoid by default:
 
 Do not add these to make an empty background appear designed.
 
-12.2 Backgrounds
+### 12.2 Backgrounds
 
 Default to clean, controlled surfaces.
 
@@ -847,7 +905,7 @@ Do not use:
 
 Background treatments must support content and composition.
 
-12.3 Effects
+### 12.3 Effects
 
 The following are prohibited by default:
 
@@ -865,21 +923,19 @@ Do not imitate visual depth merely to make the interface look expensive.
 
 ---
 
-13. BUTTONS, CTA AND INTERACTIVE ELEMENTS
+## 13. BUTTONS, CTA AND INTERACTIVE ELEMENTS
 
-13.1 Button shapes
+### 13.1 Button shapes and corner radius
 
-Prefer squared or modestly rounded buttons.
+Use **sharp or slightly rounded corners: `0–4px`** across buttons, inputs, and containers unless an existing project specifies otherwise or the user explicitly asks.
 
-Do not automatically use pill-shaped buttons.
-
-Avoid unnecessarily large corner radii.
+**Never** use pill-shaped buttons or inputs (`border-radius: 9999px`) by default. Reserve full circles strictly for inherently circular elements (such as user avatars) when needed.
 
 Do not give unrelated components completely different corner treatments.
 
 Maintain a consistent shape language.
 
-13.2 Button hierarchy
+### 13.2 Button hierarchy
 
 Distinguish between:
 
@@ -888,13 +944,15 @@ Distinguish between:
 - Tertiary actions.
 - Destructive actions.
 
+Allow **at most 1–2 prominent (primary) buttons per view**. Use visual style, not bigger height/width, to mark the preferred choice.
+
 Do not style every action as a primary button.
 
 Do not use multiple competing high-contrast buttons within the same component without a genuine reason.
 
-13.3 Button content
+### 13.3 Button content
 
-Buttons must have clear, meaningful labels.
+Buttons must have clear, meaningful labels that **start with a verb** (for example, `"Save changes"`, not `"Submit"`) and **keep the same name through the flow** (`"Publish"` → `"Published"`).
 
 Avoid:
 
@@ -904,7 +962,7 @@ Avoid:
 - Excessive button text.
 - Multiple redundant actions.
 
-13.4 Interactive states
+### 13.4 Interactive states
 
 Provide functional states:
 
@@ -920,7 +978,7 @@ These are functional requirements, not an excuse for decorative animation.
 
 ---
 
-14. ICONOGRAPHY
+## 14. ICONOGRAPHY
 
 Use icons only when they improve comprehension or interaction.
 
@@ -952,7 +1010,7 @@ Do not add both an icon and a label when one is unnecessarily repetitive.
 
 ---
 
-15. SECTION DESIGN AND PAGE STRUCTURE
+## 15. SECTION DESIGN AND PAGE STRUCTURE
 
 A website must have a coherent beginning, middle and ending.
 
@@ -960,9 +1018,9 @@ Do not build sections as unrelated visual experiments.
 
 Before implementation, establish the purpose of each section.
 
-15.1 Required planning sequence
+### 15.1 Required planning sequence
 
-Work through the website in this order:
+For marketing and landing pages, work through the page in this order:
 
 1. Navigation.
 2. Hero.
@@ -970,6 +1028,8 @@ Work through the website in this order:
 4. Remaining content sections in their intended order.
 5. Calls to action where appropriate.
 6. Footer.
+
+*(For web applications, dashboards, feeds, and tools, derive the screen structure directly from the user's primary workflow — navigation, primary workspace/content, and required controls — instead of forcing a marketing hero and promotional footer onto an app screen.)*
 
 For each section, establish:
 
@@ -980,7 +1040,7 @@ For each section, establish:
 - Its primary hierarchy.
 - Its relationship to the overall design.
 
-15.2 Section variation
+### 15.2 Section variation
 
 Sections may have different compositions.
 
@@ -994,7 +1054,7 @@ Do not repeat the same heading, paragraph and card pattern.
 
 Variation must come from the content and the visual direction, not arbitrary styling.
 
-15.3 Section necessity
+### 15.3 Section necessity
 
 Do not add sections just because a typical website template contains them.
 
@@ -1014,7 +1074,7 @@ Only include a section when it serves the product, audience or requested user jo
 
 Never invent testimonials, company logos, customer counts, performance figures or claims.
 
-15.4 Footer
+### 15.4 Footer
 
 The footer should conclude the experience.
 
@@ -1024,9 +1084,23 @@ Do not add numerous unrelated columns, unnecessary descriptions or random decora
 
 Include only useful navigation, contact information, legal links and relevant brand information.
 
+### 15.5 Web application UI grammar
+
+When building web apps, feeds, detail views, dashboards, or tools (not marketing pages), apply these rules:
+
+- **Simplicity, not minimalism:** strip unnecessary elements, never necessary clarity. Burying core controls looks minimal, not simple.
+- **Four wayfinding questions:** every screen must clearly answer *Where am I? Where can I go? What is here? How do I get out?* Never trap the user.
+- **Tabs navigate; they do not trigger actions.** Keep tabs concise, never hide or disable them silently without explanation.
+- **Sticky headers & toolbars:** keep actions for the current view in the toolbar; do not leave opaque redundant bars stacking on small screens.
+- **Modals & sheets:** show **one at a time**, keep it to a single short task, support `Escape` and an obvious visible close control besides the primary button, trap focus while open, and restore focus to the trigger on close.
+- **Forms & validation:** use visible labels, show validation errors inline right beside/below the offending field (not only on submit or in a toast), link errors with `aria-describedby`, and **never** block paste in `input` or `textarea`.
+- **Undo over alerts:** use inline feedback or undo for reversible actions. Reserve confirmation dialogs strictly for genuinely destructive, irreversible actions (with an explicit Cancel option).
+- **Empty & loading states:** every empty state gives **one clear next action**, not just a dead explanation. Prefer structural skeletons matching real content over generic spinners where practical.
+- **Accessible primitives:** for complex interactive widgets (dialogs, menus, comboboxes, popovers), prefer native HTML or the project's existing accessible primitives rather than hand-rolling keyboard/focus logic on `<div>` elements.
+
 ---
 
-16. PREVENT EDITORIAL DESIGN SLOP
+## 16. PREVENT EDITORIAL DESIGN SLOP
 
 An editorial appearance must never be the default solution to a design task.
 
@@ -1054,7 +1128,7 @@ Choose the visual language that best communicates the actual product.
 
 ---
 
-17. CONTENT AND VISUAL HIERARCHY
+## 17. CONTENT AND VISUAL HIERARCHY
 
 The presentation must reflect the importance of the information.
 
@@ -1081,7 +1155,7 @@ The interface must be understandable without requiring users to interpret unnece
 
 ---
 
-18. RESPONSIVE DESIGN
+## 18. RESPONSIVE DESIGN
 
 Responsiveness is a design requirement, not a final CSS patch.
 
@@ -1089,7 +1163,7 @@ Do not simply shrink the desktop layout.
 
 A mobile interface must have its own deliberate composition.
 
-18.1 Mobile priorities
+### 18.1 Mobile priorities
 
 Consider:
 
@@ -1101,12 +1175,12 @@ Consider:
 - Image cropping.
 - Available space.
 - Component density.
-- Scrolling behaviour.
+- Scrolling behavior.
 - Fixed and sticky elements.
 - Keyboard interaction.
 - Form usability.
 
-18.2 Prohibited mobile behavior
+### 18.2 Prohibited mobile behavior
 
 Avoid:
 
@@ -1121,7 +1195,7 @@ Avoid:
 - Elements becoming visually disconnected.
 - Hiding important functionality without an alternative.
 
-18.3 Responsive composition
+### 18.3 Responsive composition
 
 Recompose elements when necessary.
 
@@ -1131,13 +1205,38 @@ Ensure that visual hierarchy survives the transition.
 
 The mobile version must feel designed, not merely compressed.
 
+### 18.4 Real-world mobile polish and edge-case data
+
+Desktop emulation hides real phone bugs, and polished demo strings hide real layout breaks. Apply these rules on every responsive UI:
+
+**Mobile platform baseline:**
+
+| Never ship | Use instead |
+| --- | --- |
+| Ungated `:hover` styles (stick after tap) | Wrap in `@media (hover: hover) and (pointer: fine)` |
+| `100vh` / `h-screen` on app shells or pinned bars | `100dvh` (app shells) or `100svh` (heroes, no scroll jump) |
+| `user-scalable=no` or `maximum-scale=1` | Keep zoom enabled; set `input, textarea, select { font-size: 16px; }` on touch to stop iOS zoom |
+| Gray/blue browser tap flash fighting UI state | `-webkit-tap-highlight-color: transparent` paired with a real `:active` state |
+| 300ms tap delay / accidental text selection on buttons | `touch-action: manipulation` on controls; `user-select: none` on controls **only** (never `body`) |
+| `env(safe-area-inset-*)` without viewport meta | `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` |
+| `touchmove` + `preventDefault()` for scroll chaining | `overscroll-behavior: none` on app root (omit on plain scrolling docs), `contain` on inner scrollables |
+| Wrong mobile keyboard on inputs | Set `type`, `inputmode`, `autocapitalize`, `autocorrect`, and `enterkeyhint` appropriately |
+
+**Edge-case data & overflow rules (per field, not global):**
+
+- Put `min-width: 0` on text flex children (`minmax(0, 1fr)` in Grid) and `flex-shrink: 0` on avatars, icons, and fixed-size trailing actions so nothing gets squished or pushed off-screen.
+- Use `overflow-wrap: anywhere` for long URLs/emails — **never** `word-break: break-all` on headings or normal words.
+- **Top-align** (`align-items: flex-start`) avatars/icons in rows whose text can wrap onto multiple lines.
+- **Wrap** identifying text (names, detail titles); **end-truncate** secondary metadata (always with `title`/tooltip or full view elsewhere); **middle-truncate** filenames, paths, hashes, or shared-domain emails; **clamp** multi-line previews; **never truncate** numbers, amounts, or dates.
+- Handle **empty (0)**, **single (1, correct pluralization)**, **missing optional fields** (omit the row — no orphaned `—`), **broken images** (fallback, not broken icon), **realistic long names/emails/non-Latin text**, and **large lists** (paginate or virtualize).
+
 ---
 
-19. MOTION AND ANIMATION
+## 19. MOTION AND ANIMATION
 
 Motion must serve interaction or provide meaningful feedback.
 
-19.1 Default prohibition
+### 19.1 Default prohibition
 
 Do not introduce decorative hover animations.
 
@@ -1155,7 +1254,7 @@ Do not automatically add:
 - Animated borders.
 - Unnecessary page transitions.
 
-19.2 Permitted motion
+### 19.2 Permitted motion
 
 Functional motion is allowed when it helps users understand an action.
 
@@ -1170,27 +1269,27 @@ Examples:
 
 Keep motion restrained and predictable.
 
-Respect reduced-motion accessibility preferences.
+- **Never** add animation unless it is functional or explicitly requested.
+- **Never** animate keyboard-initiated or high-frequency (100+/day) actions (such as keyboard shortcuts or command-palette toggles).
+- Animate compositor properties (`transform`, `opacity`) — **never** `transition: all` or layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`) on continuous/large transitions.
+- Keep functional interaction feedback under `200ms` (with `300ms` max for ordinary UI; modals/drawers `200–400ms` only when needed). Use `ease-out` for entrances/exits; **never** use `ease-in` on UI interactions.
+- Respect `prefers-reduced-motion: reduce` (drop movement; keep subtle opacity/state feedback) and pause looping indicators when off-screen.
 
 ---
 
-20. FUNCTIONAL DESIGN AND ACCESSIBILITY
+## 20. FUNCTIONAL DESIGN AND ACCESSIBILITY
 
 Visual quality must not come at the expense of usability.
 
-Maintain:
+Maintain (exact numeric floors; compute, do not eyeball):
 
-- Adequate text contrast.
-- Readable text sizes.
-- Visible focus states.
-- Accessible controls.
-- Semantic HTML.
-- Appropriate labels.
-- Clear error messages.
-- Keyboard navigation.
-- Touch-friendly interactions.
-- Appropriate alternative text.
-- Correct heading hierarchy.
+- **Contrast:** at least **`4.5:1`** for normal text (up to 17px/18px) and **`3:1`** for large (`>= 18px` bold or `>= 24px`) text and UI components, in both light and dark modes (including semi-transparent colors blended over their actual background). Check with `node scripts/audit-ui.mjs --fg "#..." --bg "#..."`.
+- **Readable text sizes:** comfortable body copy (`14–16px` desktop, `16px` on mobile inputs to avoid zoom); never below `11px` on mobile or `10px` on desktop; avoid thin/light weights for small text.
+- **Touch & pointer targets:** **`44×44px`** default on mobile (hard minimum `28×28px` only for dense inline controls with generous spacing); **`28×28px`** default on desktop (hard minimum `20×20px`).
+- **Visible focus states:** clear `:focus-visible` indicator on every interactive element (never `outline: none` without a visible replacement).
+- **Accessible controls & names:** every icon-only button has an `aria-label`; every decorative icon has `aria-hidden="true"`; every input/select/textarea has a visible label; never use `tabindex > 0`.
+- **Preference queries:** respect `prefers-reduced-motion`, `prefers-reduced-transparency`, and `prefers-contrast: more`.
+- **Semantic HTML & keyboard navigation:** native `<button>`, `<a>`, `<input>`, lists, and table headers (`<th>`); correct, non-skipped heading hierarchy; appropriate `alt` text; inline error messages; nothing conveyed by color alone.
 
 Do not remove functional boundaries merely because they are visually unattractive.
 
@@ -1202,11 +1301,11 @@ Do not make important information depend entirely on color.
 
 ---
 
-21. COMPONENT AND CSS IMPLEMENTATION STANDARDS
+## 21. COMPONENT AND CSS IMPLEMENTATION STANDARDS
 
 Good visual judgment must be reflected in the implementation.
 
-21.1 Reusable components
+### 21.1 Reusable components
 
 Use reusable components where repeated functionality or design patterns genuinely exist.
 
@@ -1217,7 +1316,7 @@ Avoid both extremes:
 
 Reusable components should preserve visual consistency.
 
-21.2 Semantic naming
+### 21.2 Semantic naming
 
 Use meaningful names for:
 
@@ -1232,7 +1331,7 @@ Avoid meaningless names and arbitrary abbreviations.
 
 Class names should communicate their purpose.
 
-21.3 CSS discipline
+### 21.3 CSS discipline
 
 Avoid:
 
@@ -1244,6 +1343,8 @@ Avoid:
 - Random inline styles.
 - Duplicate component styles.
 - Excessive "!important".
+- Arbitrary `z-index` values (use a small fixed `z-index` scale).
+- `transition: all` (specify exact properties) and leaving `will-change` applied outside an active transition.
 - Unnecessary animation libraries.
 - Unnecessary UI libraries.
 - CSS overrides layered on top of previous mistakes.
@@ -1252,7 +1353,7 @@ Use consistent design tokens for recurring colors, spacing, typography and dimen
 
 Do not introduce new design tokens for values that already exist.
 
-21.4 Existing project investigation
+### 21.4 Existing project investigation
 
 Before modifying an existing interface:
 
@@ -1271,11 +1372,11 @@ Do not introduce conflicting CSS or duplicate components.
 
 ---
 
-22. THE MANDATORY DESIGN WORKFLOW
+## 22. THE MANDATORY DESIGN WORKFLOW
 
 Follow this workflow for every substantial visual task.
 
-PHASE 1: INVESTIGATION
+### PHASE 1: INVESTIGATION
 
 Understand the project before designing.
 
@@ -1292,30 +1393,29 @@ Determine:
 
 Do not invent a product identity from a few keywords.
 
-PHASE 2: VISUAL DIRECTION
+### PHASE 2: VISUAL DIRECTION
 
-Establish a coherent design direction.
+Establish a coherent design direction as a **compact token plan** before writing layout CSS:
 
-Define:
+- **Screen thesis:** in one sentence, name the screen's single job and what makes it specific to this product.
+- **Color (4–6 named hex values):** roles (surface, content, optional accent, signal) with light/dark variants (subtle flat surface tints in dark mode) and verified contrast ratios against their actual background.
+- **Type:** 1 primary face (`Geist`, `Manrope`, or `Poppins`; max 2 only with justification) and size/weight/line-height scale.
+- **Shapes & spacing:** corner radius (`0–4px`), spacing scale, and page width / outer padding (confirmed per project on new builds).
+- **Signature element:** the single element where visual emphasis is spent; keep everything around it quiet.
+- **Motion:** none by default, or only the specific functional transitions required.
 
-- Overall visual personality.
-- Background treatment.
-- Primary text color.
-- Accent color, if justified.
-- Typography.
-- Component shapes.
-- Image direction.
-- Layout approach.
-- Spacing system.
-- Navigation treatment.
+**Pre-build anti-template swap test:** Before writing code, ask: *"Would I have produced this exact same plan for a different product?"* If yes, it is a default — revise it and state what changed and why. Specifically watch out for the three most common AI templates (unless rooted in the product or explicitly requested):
+1. Warm cream background + high-contrast serif + terracotta accent.
+2. Near-black background + acid-green or vermilion accent.
+3. Broadsheet of hairline rules + zero radius + dense columns, or fake `01 / 02 / 03` markers on non-sequential content.
 
 Do not choose these independently.
 
 They must work together.
 
-PHASE 3: PAGE COMPOSITION
+### PHASE 3: PAGE COMPOSITION
 
-Plan the complete page before implementation.
+Plan the complete page before implementation, including a quick **ASCII wireframe** of the key screen at desktop and mobile widths.
 
 Establish the order and purpose of the sections.
 
@@ -1331,7 +1431,7 @@ Determine:
 
 Do not fill the page with unnecessary sections.
 
-PHASE 4: IMPLEMENTATION
+### PHASE 4: IMPLEMENTATION
 
 Implement in a deliberate sequence.
 
@@ -1345,9 +1445,9 @@ Finish with the footer.
 
 Do not randomly jump between sections and introduce inconsistent visual decisions.
 
-Do not ask the user to approve every minor implementation decision. Use this skill to make decisions independently, except where a genuinely blocking requirement is unclear.
+Do not ask the user to approve minor implementation decisions **when this skill or the existing project already supplies a concrete rule or default**. Do not silently add unrequested visual elements or guess arbitrary layout/styling defaults outside these rules; when a consequential, blocking visual decision is genuinely unspecified (such as page width/outer horizontal padding or light vs. dark theme on a new project), ask one focused question per §25 Case G instead of guessing.
 
-PHASE 5: VISUAL INSPECTION
+### PHASE 5: VISUAL INSPECTION
 
 Inspect the actual rendered interface.
 
@@ -1375,11 +1475,13 @@ Look specifically for:
 - Repeated section layouts.
 - Mobile layout failures.
 
-PHASE 6: REFINEMENT
+### PHASE 6: REFINEMENT
 
 Fix visual problems rather than explaining them away.
 
-Remove unnecessary elements.
+Remove unnecessary elements — always finish with a **"remove one accessory" pass** (ask what single element, border, icon, or label can be removed without losing clarity; if none can, the screen is lean).
+
+Note **what already works** before iterating so the next edit does not accidentally break or flatten strong parts.
 
 Correct spacing.
 
@@ -1397,9 +1499,11 @@ Inspect the result again.
 
 ---
 
-23. MANDATORY VISUAL QUALITY GATE
+## 23. MANDATORY VISUAL QUALITY GATE
 
 A design cannot be declared complete until it passes this checklist.
+
+**Verification rule:** Where code-inspection or browser tools are available, run `node scripts/audit-ui.mjs <files>` (plus contrast checks and browser computed styles / `scrollWidth <= innerWidth` at desktop and mobile widths), rather than ticking boxes from memory.
 
 Product understanding
 
@@ -1448,9 +1552,9 @@ Imagery
 
 Layout
 
-- [ ] No CSS Grid was used for authored layouts.
-- [ ] Flexbox is used appropriately.
-- [ ] No generic card grids.
+- [ ] Flexbox is used for 1D layout; CSS Grid (if used) is only for genuine 2D/asymmetric layouts.
+- [ ] No generic uniform filler card grids.
+- [ ] Page width and outer horizontal padding were preserved from the repo or confirmed with the user.
 - [ ] No unnecessary containers.
 - [ ] No excessive padding.
 - [ ] No unexplained empty spaces.
@@ -1468,13 +1572,13 @@ Visual cleanliness
 
 Functionality and responsiveness
 
-- [ ] Buttons perform their intended actions.
-- [ ] Forms remain usable.
-- [ ] Interactive states are present.
-- [ ] Keyboard access is preserved.
-- [ ] Mobile composition has been inspected.
-- [ ] No unwanted overflow or clipping.
-- [ ] Accessibility has not been compromised.
+- [ ] Buttons perform their intended actions (max 1–2 prominent buttons per view; verb-led labels; `0–4px` radius).
+- [ ] Forms remain usable (visible labels, inline errors, paste never blocked, `16px` touch input font).
+- [ ] Interactive states are present (`:hover` gated behind `@media (hover: hover) and (pointer: fine)`).
+- [ ] Keyboard access and `:focus-visible` outlines are preserved.
+- [ ] Mobile composition and edge-case data (empty, single, long strings, missing fields) were checked.
+- [ ] No unwanted overflow or clipping (`scrollWidth <= innerWidth`, `100dvh`/`100svh` not `100vh`).
+- [ ] Contrast (`4.5:1` / `3:1`) and touch targets (`44×44px` mobile / `28×28px` desktop) were verified.
 
 Final visual judgment
 
@@ -1490,7 +1594,7 @@ A checklist must not be marked complete without actual verification.
 
 ---
 
-24. FAILURE CONDITIONS
+## 24. FAILURE CONDITIONS
 
 The following are considered design failures, even when the application technically works:
 
@@ -1516,23 +1620,23 @@ Those descriptions do not establish quality.
 
 ---
 
-25. HOW TO HANDLE UNCERTAINTY
+## 25. HOW TO HANDLE UNCERTAINTY
 
 When an instruction does not specify a visual detail, do not make arbitrary decisions.
 
 Use this decision protocol:
 
-Case A: The user's existing preferences already determine the decision.
+Case A: You are editing an existing project with an intentional design system (and no redesign was requested).
+
+Follow its established conventions per §1.1, fixing only defective or insecure patterns. For anything unspecified by that project, continue to Case B.
+
+Case B: This skill's established defaults already determine the decision (greenfield work, redesigns, or unspecified details in an existing project).
 
 Follow those preferences.
 
 Example: No background color specified.
 
 Default to white or an appropriate neutral surface, not an arbitrary gradient.
-
-Case B: The project already has an intentional design system.
-
-Follow its established conventions unless the user asks for a redesign.
 
 Case C: Several choices are possible and all satisfy the requirements.
 
@@ -1574,17 +1678,23 @@ Do not automatically prefer the simpler implementation if it produces a visually
 
 ---
 
-26. FINAL RESPONSE AND HONEST VERIFICATION
+## 26. FINAL RESPONSE AND HONEST VERIFICATION
 
-When reporting a completed design task:
+When reporting a completed design task, briefly state (or, when combined with `codereviewtesting.md` §12 or `productcriticbenchmarking.md` §10, merge into one unified report per `README.md`):
 
-Briefly state:
-
-- What was implemented.
-- What major visual decisions were made.
-- Which responsive states were inspected.
+- What was implemented (and **what works** / was intentionally preserved).
+- What major visual decisions were made (label whether each numeric value is a *user rule*, *spec*, *computed*, or *suggestion*).
+- Which responsive states and checks were run (for example, `node scripts/audit-ui.mjs` output and contrast ratios).
 - Whether actual visual inspection was performed.
-- Any outstanding asset or verification limitations.
+- Any outstanding asset or verification limitations (including anything that requires real phone hardware).
+
+**Review-mode output:** When reviewing existing UI code, present findings as a single Markdown table — never prose bullets with separate `Before:`/`After:` lines:
+
+| Before | After | Why |
+| --- | --- | --- |
+| Exact `file:line` or snippet | Concrete replacement value/code | Brief reason citing rule/section |
+
+**Keep rule strength intact:** When citing this skill, preserve `MUST` / `NEVER` vs. `prefer` / `consider` and preserve `A or B` conditions — do not silently turn an optional preference into a ban or inject unrequested adjacent rules just because they are in the file.
 
 Never claim that:
 
@@ -1599,7 +1709,7 @@ Do not bury incomplete design work beneath a long completion report.
 
 ---
 
-27. THE FINAL STANDARD
+## 27. THE FINAL STANDARD
 
 You are not being asked to produce the most decorated interface.
 

@@ -1,3 +1,8 @@
+---
+name: clean-code
+description: Mandatory standards for readable, modular, reusable, secure, and efficient code implementation. Load when writing, modifying, refactoring, or generating source code. Skip for read-only research or design-only review.
+---
+
 # CLEAN CODE ENGINEERING
 ## Mandatory standards for readable, modular, reusable, secure and efficient implementation
 
@@ -32,16 +37,16 @@ Before coding, convert the requirements relevant to the task into a short intern
 
 ### 0.2 Decision precedence
 
-Resolve instructions in this order:
+Resolve instructions using the canonical order in `README.md`:
 
-1. Platform, system, safety and legal requirements.
-2. The user's explicit instructions for this task.
-3. The project's established architecture, conventions and documented constraints, provided they are not defective or contrary to an explicit request.
-4. This skill's standards.
-5. Language, framework and ecosystem conventions.
-6. Personal preference, only where no higher-priority rule resolves the decision.
+1. Higher-priority system, platform, safety and legal requirements.
+2. The user's explicit instructions for this task (an override applies only to its stated scope).
+3. Verified product, operational, security and accessibility requirements.
+4. The existing project's intentional architecture, contracts and documented conventions, unless defective, insecure or contrary to an explicit redesign/replacement request.
+5. This skill's standards (and other applicable skills in `README.md` for their respective domains).
+6. Language, framework and ecosystem conventions, only where none of the above supplies a decision.
 
-Do not invent requirements, technologies, abstractions or dependencies because they are fashionable. Do not interpret an unspecified detail as permission to choose the most elaborate option.
+Do not invent requirements, technologies, abstractions or dependencies because they are fashionable. Do not interpret an unspecified detail as permission to choose the most elaborate option or add unrequested behavior.
 
 ### 0.3 Inspect before changing
 
@@ -57,7 +62,7 @@ Before editing an existing project:
 
 Do not assume a framework, directory structure, database, deployment platform or package version. Verify it from the repository.
 
-For a new project, establish requirements and constraints before selecting a stack. See the Software Architecture skill for system-level decisions.
+For a new project, establish requirements and constraints before selecting a stack. See Software Architecture (`softwarearchitecture.md`) for system-level decisions.
 
 ---
 
@@ -511,7 +516,7 @@ Tests must assert outcomes, not implementation details that make refactoring unn
 
 Do not weaken, delete or skip a failing test merely to make the suite green. Investigate whether the test exposes a real defect, an outdated expectation or a test-environment issue.
 
-The Code Review & Testing skill defines the full verification protocol.
+Code Review and Testing (`codereviewtesting.md`) defines the full verification protocol.
 
 ---
 
